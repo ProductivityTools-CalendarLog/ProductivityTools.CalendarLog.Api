@@ -141,12 +141,12 @@ jobs:
 
     - name: Create SQL Login
       shell: cmd
-      run: sqlcmd -S ".\SQL2022" -q "IF NOT EXISTS (SELECT * FROM sys.server_principals WHERE name = 'IIS APPPOOL\PTCalendarLog') CREATE LOGIN [IIS APPPOOL\PTCalendarLog] FROM WINDOWS WITH DEFAULT_DATABASE=[PTCalendarLog];"
+      run: sqlcmd -S ".\SQL2022" -q "IF NOT EXISTS (SELECT * FROM sys.server_principals WHERE name = 'IIS APPPOOL\PTCalendarLog') CREATE LOGIN [IIS APPPOOL\PTCalendarLog] FROM WINDOWS WITH DEFAULT_DATABASE=[PTCalendar]; ELSE ALTER LOGIN [IIS APPPOOL\PTCalendarLog] WITH DEFAULT_DATABASE=[PTCalendar];"
 
     - name: Create SQL User
       shell: cmd
-      run: sqlcmd -S ".\SQL2022" -q "USE PTCalendarLog; IF NOT EXISTS (SELECT * FROM sys.database_principals WHERE name = 'IIS APPPOOL\PTCalendarLog') CREATE USER [IIS APPPOOL\PTCalendarLog] FOR LOGIN [IIS APPPOOL\PTCalendarLog];"
+      run: sqlcmd -S ".\SQL2022" -q "USE PTCalendar; IF NOT EXISTS (SELECT * FROM sys.database_principals WHERE name = 'IIS APPPOOL\PTCalendarLog') CREATE USER [IIS APPPOOL\PTCalendarLog] FOR LOGIN [IIS APPPOOL\PTCalendarLog];"
 
     - name: Grant db_owner to IIS AppPool
       shell: cmd
-      run: sqlcmd -S ".\SQL2022" -q "USE PTCalendarLog; ALTER ROLE [db_owner] ADD MEMBER [IIS APPPOOL\PTCalendarLog];"
+      run: sqlcmd -S ".\SQL2022" -q "USE PTCalendar; ALTER ROLE [db_owner] ADD MEMBER [IIS APPPOOL\PTCalendarLog];"
